@@ -67,10 +67,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- MCP Servers table: Penpot entry updated to reflect the variabilized URL (`${penpot_url}/mcp/stream?userToken=…`)
+- MCP Servers table: Penpot entry updated to reflect the variabilized URL (the `penpot_url` option followed by `/mcp/stream?userToken=…`)
 - Prerequisites: Penpot entry updated — references `/plugin config` for token setup instead of the removed penpot-mcp local install requirement
 - `plugin.json`: added `penpot_url` user config key (non-sensitive) for the Penpot instance base URL; supports both Penpot Cloud (`https://design.penpot.app`) and self-hosted instances
-- `.mcp.json`: Penpot server URL now composed from `${user_config.penpot_url}/mcp/stream?userToken=${user_config.penpot_token}` — base URL is no longer hardcoded
+- `.mcp.json`: Penpot server URL now composed from the `penpot_url` and `penpot_token` user options (`<penpot_url>/mcp/stream?userToken=<penpot_token>`) — base URL is no longer hardcoded
 
 ## [1.0.3] - 2026-06-02
 
