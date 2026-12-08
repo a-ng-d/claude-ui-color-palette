@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.*
+
+# skills CLI agent fan-out (skills live in skills/)
+.agents/
+.claude/
+.kiro/
+
+# skills CLI lock file (directory policy: package lock names are refused)
+skills-lock.json
