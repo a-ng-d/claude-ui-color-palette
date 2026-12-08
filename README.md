@@ -10,12 +10,16 @@ A [Claude Code](https://code.claude.com/) plugin that brings color palette desig
 
 | Skill                        | Description                                                                                               |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `generate-source-colors`     | Generate source colors from an image (k-means), a text prompt (AI), or a base color (harmony)             |
+| `generate-source-colors`     | Generate source colors from an image (k-means), a text prompt (Mistral AI — see below), or a base color (harmony) |
 | `scale-palette`              | Build a full palette with `get_palette` and export as code/tokens (CSS, Tailwind, SwiftUI, DTCG, …)      |
 | `build-color-system`         | Define a semantic token taxonomy and bind it to palette primitives via `get_color_system`                 |
 | `manage-palettes`            | Browse, publish, share, update, and delete palettes on the platform                                       |
 | `audit-palette`              | Audit color pairs for WCAG 2.2 and APCA compliance with a global contrast score                           |
 | `report-palette`             | Render a shareable readability report (HTML): every shade, hex, OKLCH/LCH value, WCAG 2.2 and APCA scores, global synthesis |
+
+### Third-party AI model notice
+
+When you generate colors **from a text prompt** (`generate-source-colors prompt`, MCP tool `generate_colors_from_prompt`), your prompt is sent to the UI Color Palette API, which forwards it to a **Mistral AI** model (an agent run by Mistral AI, via the Mistral API). That model writes the color palette returned to Claude. No other skill or tool sends your requests to another AI model: image extraction (k-means), harmonies, palette scaling, audits and code generation are computed deterministically by the UI Color Palette engine. See the [privacy policy](https://uicp.ylb.lt/privacy) for details.
 
 ## MCP Servers
 

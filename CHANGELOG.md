@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Contrast wording moved from WCAG 2.1 to WCAG 2.2 (the contrast criteria are unchanged)
+- README: a "Third-party AI model notice" states that `generate_colors_from_prompt` forwards the user's prompt to a Mistral AI model, which writes the colors; all other tools are computed by the UI Color Palette engine
 - Commits and pull requests from `palette-codegen`, `generate-code` and `generate-semantic-code` now go through the `github` MCP server (GitLab: server added by hand)
 - `uicper` is no longer forced as the default agent; its description now asks Claude to delegate palette workflows to it. The README shows how to make it your default agent
 - Framer MCP server: the official `https://mcp.framer.com/mcp` (OAuth) replaces the Unframer URL
