@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.11] - 2026-12-18
+
+### Removed
+
+- `preview_palette` image from the quick preview options of `scale-palette` (Step 2) and `uicper` (Phase 2.1): the tool was removed from the UI Color Palette MCP server (1.2.7) because its markdown image URL carried the palette data to an external server when rendered. Previews are the readability report, inline swatches, or a swatch board drawn in the connected design tool
+
 ## [1.0.10] - 2026-12-18
 
 ### Changed

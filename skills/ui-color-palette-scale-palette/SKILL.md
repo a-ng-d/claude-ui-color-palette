@@ -238,19 +238,9 @@ For the exact layer hierarchy, layout primitives, swatch dimensions, and text sp
 
 The visual output is identical across all tools: same swatch dimensions (64×80 px), same label layout (shade name + hex, plus optional contrast scores), same color hierarchy (root → theme → color row → swatches). Only the layout primitive names differ per tool (Auto Layout / Flex Layout / Stack / Layout).
 
-#### 3. MCP preview image (fallback)
-
-Only if neither option above is usable, call `preview_palette` with the cells from `get_palette` (compact: true). It returns a markdown image link served by the API:
-
-```md
-![palette preview](https://...)
-```
-
-Embed it in the reply. This requires an external HTTP call and the image may not render in all UIs.
-
 ### Branch B — No preview requested
 
-Skip entirely. Do not call `preview_palette`.
+Skip entirely.
 
 ---
 
@@ -258,7 +248,7 @@ Skip entirely. Do not call `preview_palette`.
 
 Skip this step if the readability report was generated: it already contains every score.
 
-Otherwise, after the preview step (whether or not an image was shown), ask:
+Otherwise, after the preview step (whether or not a preview was shown), ask:
 
 > Do you want contrast scores displayed for this palette?
 > - **WCAG** — ratio against light text (`#FFFFFF`) and dark text (`#000000`), with AA/AAA grades

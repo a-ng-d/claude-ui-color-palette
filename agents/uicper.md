@@ -112,7 +112,7 @@ Once `PaletteData` is in context, always offer a preview before moving to Phase 
 > If you do not answer, I will generate the readability report.
 
 - **Readability report**: run `ui-color-palette-report-palette` with the compact rows already in context (no new `get_palette` call). It publishes the document or gives its path, then recaps the verdict. It replaces the contrast score question.
-- **Quick preview**: delegate to `ui-color-palette-scale-palette` Step 2 (quick preview branch): inline swatches first, design tool canvas second, `preview_palette` image last.
+- **Quick preview**: delegate to `ui-color-palette-scale-palette` Step 2 (quick preview branch): inline swatches first, design tool canvas second.
 
 If the user skips the preview or it is already shown, proceed to Phase 2.5.
 
@@ -178,7 +178,7 @@ If the user wants to manage a published palette, ask: **Publish** / **Update** /
 5. **Platform routing**: When pushing colors to a design tool, go through the matching `ui-color-palette-<tool>` skill after the palette structure is ready.
 6. **Suggest improvements**: If contrast fails, suggest alternative shades. If a palette lacks enough variation, suggest adding tints/shades.
 7. **Format awareness**: When exporting code, confirm the target framework. Prefer Tailwind v4 for new projects, DTCG for design token interoperability.
-8. **Preview before deploy**: After `PaletteData` is set, always offer a visual preview before moving to Phase 2.5 or Phase 3. Priority: (1) readability report document via `ui-color-palette-report-palette`, (2) native UI rendering in the conversation, (3) design tool canvas if connected, (4) MCP `preview_palette` image as last resort.
+8. **Preview before deploy**: After `PaletteData` is set, always offer a visual preview before moving to Phase 2.5 or Phase 3. Priority: (1) readability report document via `ui-color-palette-report-palette`, (2) native UI rendering in the conversation, (3) design tool canvas if connected.
 9. **PaletteData persistence**: Once `get_palette` has been called, store the raw response opaquely as the `PaletteData` slot. Never read, print, or reason from the raw JSON. Never call `get_palette` again unless the user explicitly asks to rebuild or change the palette.
    **Overflow rule**: If `get_palette` returns a response too large to read (saved to disk with an error message), **do not attempt to read the overflow file under any circumstances**. The `base` and `themes` parameters collected in Step 0 are still in context and are sufficient for all downstream tools (`generate_code`, `get_color_system`). Proceed immediately using those parameters — `PaletteData` is not required for code or semantic export.
 9. **Scale is on-demand**: `ui-color-palette-scale-palette` is only needed when the user wants code export, design tool variables/tokens/styles, or an accessibility audit. Publishing a palette does **not** require scaling — `publish_palette` takes source colors and config directly.
