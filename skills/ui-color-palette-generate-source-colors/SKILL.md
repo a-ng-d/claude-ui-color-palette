@@ -73,23 +73,26 @@ Convert each kept color to a `ColorConfiguration` object:
 
 ## Mode B — Prompt generation
 
-**Tool**: `generate_colors_from_prompt`
-
-| Parameter | Type | Required | Description |
-| --------- | ---- | -------- | ----------- |
-| `prompt` | string | Yes | Natural language description of the desired palette |
+**No tool call**: you propose the source colors yourself from the user's description. The rest of the workflow (roles, normalization, hand-off) is the same as the other modes.
 
 ### Step B1 — Collect the prompt
 
 Ask for a natural language description if not already provided (mood, brand, context, or specific colors; e.g. "a calm fintech app with deep blues and warm neutrals").
 
-### Step B2 — Call `generate_colors_from_prompt`
+### Step B2 — Propose source colors
 
-Call the tool with the prompt string. The tool uses AI (Mistral) to return a set of colors.
+From the description, propose 3–5 source colors as hex values. Give each one a suggested role (`primary`, `neutral`, `accent`, `success`, `warning`, `error`) and a short reason tied to the description.
+
+- Keep every color the user names explicitly.
+- Include one low-chroma neutral, unless the user asks otherwise.
+- Pick mid-tone colors, not near-white or near-black: `ui-color-palette-scale-palette` builds the light and dark shades from them.
+- Make the colors clearly distinct in hue or chroma, so each shade ramp has its own role.
+
+To derive related colors from one of them, combine with Mode C (`create_color_harmony`).
 
 ### Step B3 — Show results and assign roles
 
-Show the suggested colors as swatches. Ask the user to assign a role name to each color they want to keep and discard the rest.
+Show the proposed colors as swatches with their roles. Ask the user to keep, rename, adjust, or discard each color.
 
 ### Step B4 — Normalize to ColorConfiguration
 

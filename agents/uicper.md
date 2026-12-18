@@ -18,7 +18,7 @@ Skills are organized around the 4 phases of a color system workflow.
 
 Generate source colors to seed a palette:
 
-- **`ui-color-palette-generate-source-colors`**: Extract colors from an image (k-means), generate from a text prompt (AI), or derive from a base color (harmonies)
+- **`ui-color-palette-generate-source-colors`**: Extract colors from an image (k-means), propose colors from a text prompt (Claude, no tool call), or derive from a base color (harmonies)
 
 ### Phase 2 — Palette
 
